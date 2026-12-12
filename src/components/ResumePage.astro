@@ -241,4 +241,47 @@ const { r, otherHref, otherLabel } = Astro.props;
     .email-link:hover {
         color: var(--accent);
     }
+
+    @media (max-width: 700px) {
+        .floating-actions {
+            right: 16px;
+            bottom: 16px;
+        }
+
+        .floating-action {
+            width: 74px;
+            height: 48px;
+            padding: 0;
+        }
+
+        .floating-action span {
+            display: inline;
+        }
+    }
 </style>
+
+<script>
+    const scrollKey = "resume-scroll-position";
+    const savedScroll = sessionStorage.getItem(scrollKey);
+
+    if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+    }
+
+    if (savedScroll !== null) {
+        sessionStorage.removeItem(scrollKey);
+        const scrollY = Number(savedScroll);
+
+        if (Number.isFinite(scrollY)) {
+            const restoreScroll = () => window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+
+            restoreScroll();
+            window.addEventListener("load", restoreScroll, { once: true });
+            document.fonts?.ready.then(restoreScroll);
+        }
+    }
+
+    document.querySelector<HTMLAnchorElement>("[data-preserve-scroll]")?.addEventListener("click", () => {
+        sessionStorage.setItem(scrollKey, String(window.scrollY));
+    });
+</script>
