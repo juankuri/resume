@@ -24,7 +24,6 @@ export interface ResumeContent {
     lang: "es" | "en";
     name: string;
     role: string;
-    location: string;
     phone: string;
     email: string;
     linkedin: string;
@@ -50,7 +49,6 @@ export interface ResumeContent {
         certifications: string;
         contact: string;
         emailLabel: string;
-        locationLabel: string;
         downloadPdf: string;
     };
     summary: string;
@@ -82,7 +80,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
         lang: "es",
         name: "Juan Pablo Kuri Ricárdez",
         role: "Ingeniería de Software, 7.º semestre · En busca de prácticas profesionales",
-        location: "Orizaba, Veracruz, México",
         phone: "938 120 6950",
         email: "juankupa11@gmail.com",
         linkedin: "linkedin.com/in/juankuri",
@@ -108,7 +105,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             certifications: "Certificaciones e idiomas",
             contact: "Contacto",
             emailLabel: "Email",
-            locationLabel: "Ubicación",
             downloadPdf: "Descargar PDF",
         },
         summary:
@@ -134,14 +130,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
                     "Implementé el módulo de resultados y su backend con una API REST de 20 endpoints usando Hono y servicios de Cloudflare, integrando persistencia y almacenamiento para digitalizar el flujo de gestión de resultados.",
                     "Diseñé un flujo de publicación y distribución de resultados que redujo la dependencia del envío manual por WhatsApp y de la disponibilidad de una sola persona.",
                     "Implementé controles de seguridad para proteger información sensible, incluyendo autenticación interna, permisos por rol, tokens con expiración, cifrado en tránsito y prevención de filtraciones en URLs y registros.",
-                ],
-            },
-            {
-                title: "Redactor Técnico — VitalDM",
-                company: "Universidad Veracruzana",
-                meta: "Feb 2026 – Ago 2026",
-                bullets: [
-                    "Redacté dos manuales de usuario para pacientes y médicos, documentando los flujos de las aplicaciones móvil y web del sistema.",
                 ],
             },
         ],
@@ -208,7 +196,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
         lang: "en",
         name: "Juan Pablo Kuri Ricárdez",
         role: "Software Engineering student, 4th year · Seeking internship",
-        location: "Orizaba, Veracruz, Mexico",
         phone: "+52 938 120 6950",
         email: "juankupa11@gmail.com",
         linkedin: "linkedin.com/in/juankuri",
@@ -234,7 +221,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             certifications: "Certifications and languages",
             contact: "Contact",
             emailLabel: "Email",
-            locationLabel: "Location",
             downloadPdf: "Download PDF",
         },
         summary:
@@ -260,14 +246,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
                     "Implemented the results module and its backend with a 20-endpoint REST API using Hono and Cloudflare services, integrating persistence and storage to digitize result-management workflows.",
                     "Designed a result publication and delivery workflow that reduced reliance on manual WhatsApp delivery and the availability of a single staff member.",
                     "Implemented security controls to protect sensitive information, including internal authentication, role-based access control, expiring tokens, encryption in transit, and safeguards against sensitive data exposure through URLs and logs.",
-                ],
-            },
-            {
-                title: "Technical Writer — VitalDM",
-                company: "Universidad Veracruzana",
-                meta: "Feb 2026 – Aug 2026",
-                bullets: [
-                    "Authored two user manuals for patients and physicians, documenting workflows for the system's mobile and web applications.",
                 ],
             },
         ],
