@@ -3,13 +3,6 @@
 // translate between languages here — each language block is copied from its
 // own PDF.
 
-export interface SelectedProject {
-    title: string;
-    meta: string;
-    context: string;
-    bullets: string[];
-}
-
 export interface OtherProject {
     title: string;
     body: string;
@@ -31,7 +24,6 @@ export interface ResumeContent {
     lang: "es" | "en";
     name: string;
     role: string;
-    location: string;
     phone: string;
     email: string;
     linkedin: string;
@@ -50,7 +42,6 @@ export interface ResumeContent {
     headings: {
         summary: string;
         experience: string;
-        selectedProjects: string;
         otherProjects: string;
         skills: string;
         softSkills: string;
@@ -58,12 +49,10 @@ export interface ResumeContent {
         certifications: string;
         contact: string;
         emailLabel: string;
-        locationLabel: string;
         downloadPdf: string;
     };
     summary: string;
     experience: Experience[];
-    selectedProjects: SelectedProject[];
     otherProjects: OtherProject[];
     skills: SkillCategory[];
     softSkills: SkillCategory[];
@@ -91,7 +80,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
         lang: "es",
         name: "Juan Pablo Kuri Ricárdez",
         role: "Ingeniería de Software, 7.º semestre · En busca de prácticas profesionales",
-        location: "Orizaba, Veracruz, México",
         phone: "938 120 6950",
         email: "juankupa11@gmail.com",
         linkedin: "linkedin.com/in/juankuri",
@@ -110,7 +98,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
         headings: {
             summary: "Perfil",
             experience: "Experiencia",
-            selectedProjects: "Proyectos principales",
             otherProjects: "Otros proyectos",
             skills: "Habilidades",
             softSkills: "Habilidades blandas",
@@ -118,70 +105,31 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             certifications: "Certificaciones e idiomas",
             contact: "Contacto",
             emailLabel: "Email",
-            locationLabel: "Ubicación",
             downloadPdf: "Descargar PDF",
         },
         summary:
-            "Estudiante de Ingeniería de Software (7.º de 9 semestres) con enfoque full-stack. Me gusta diseñar cómo funcionan los sistemas pensando primero en las necesidades de quienes los usan. Suelo investigar, proponer soluciones y entender el problema antes de implementar; también procuro aprender de mis errores y mejorar mis decisiones técnicas con la experiencia. Busco prácticas profesionales en Ciudad del Carmen, Orizaba, Puebla, o en remoto, a partir de agosto de 2027.",
+            "Estudiante de Ingeniería de Software en la Universidad Veracruzana, con promedio de 9.6/10 y enfoque en desarrollo Full-Stack. Experiencia asumiendo responsabilidad técnica en productos de software reales, desde el análisis de necesidades y diseño de soluciones hasta su implementación y puesta en operación. Soy una persona dispuesta a aprender y comprometida con asumir nuevos retos. Disponible para realizar prácticas profesionales.",
         experience: [
             {
-                title: "Ingeniero de Software — Sistema Integral para la Gestión de Horarios Académicos (SIGHA)",
-                company: "Universidad Veracruzana · Extracurricular",
-                meta: "Feb 2026 – Presente",
+                title: "Desarrollador de Software Externo — SIGH (Sistema Integral de Gestión de Horarios)",
+                company: "GECOSOFT S.A. DE C.V.",
+                meta: "Nov 2025 – Dic 2026",
                 bullets: [
-                    "Lideré el desarrollo desde el análisis de requisitos y reglas de negocio hasta el diseño, implementación y pruebas, trabajando inicialmente como único desarrollador durante seis meses.",
-                    "Implementé el sistema con React y Firebase, coordinando el trabajo técnico de un equipo de seis personas y adaptando la arquitectura a las restricciones tecnológicas y de despliegue.",
-                    "Gestioné la colaboración y validación continua con el cliente, traduciendo necesidades en requisitos y mejoras iterativas.",
+                    "Asumí la responsabilidad integral del desarrollo durante un año, desde el análisis de requerimientos hasta su implementación y puesta en operación.",
+                    "Participé en el diseño y evolución de la arquitectura, equilibrando las necesidades de los stakeholders, los requerimientos técnicos y las restricciones presupuestarias.",
+                    "Coordiné al equipo de desarrollo y supervisé la ejecución técnica, manteniendo la coherencia de la implementación y el avance del proyecto.",
+                    "Desarrollé 19 casos de uso distribuidos en cinco módulos, atendiendo los procesos contemplados en el alcance del sistema.",
                 ],
             },
             {
                 title: "Desarrollador web — DuoLab",
                 company: "Proyecto Independiente",
-                meta: "Jun 2026 – Sep 2026",
+                meta: "Jun 2026 – Dic 2026",
                 bullets: [
                     "Construí y desplegué el sitio web público de un laboratorio con Astro y Cloudflare, logrando una puntuación Lighthouse de 95.",
-                    "Diseñé el backend para el portal de resultados con 20 endpoints REST usando Hono y servicios de Cloudflare; su desarrollo es independiente del sitio público.",
-                ],
-            },
-            {
-                title: "Redactor Técnico — VitalDM",
-                company: "Universidad Veracruzana",
-                meta: "Feb 2026 – Ago 2026",
-                bullets: [
-                    "Redacté dos manuales de usuario para pacientes y médicos, documentando los flujos de las aplicaciones móvil y web del sistema.",
-                ],
-            },
-        ],
-        selectedProjects: [
-            {
-                title: "Sistema de Gestión de Horarios Académicos",
-                meta: "Feb 2026 – actualidad",
-                context: "Proyecto extracurricular, responsable único. Cliente: Coordinación Académica de la Facultad",
-                bullets: [
-                    "Entrevisté al Coordinador Académico para identificar los conflictos de la asignación manual de horarios y traduje el problema a un SRS con casos de uso.",
-                    "Diseñé el modelo de datos relacional y documenté la arquitectura con el modelo C4, usando PlantUML y draw.io.",
-                    "Backend en Java con Spring Boot y PostgreSQL, migraciones con Flyway y autenticación con JWT. Interfaz en React y Vite.",
-                    "Funcionando en entorno local: autenticación, siete catálogos (periodos académicos, carreras, planes educativos, materias, profesores, grupos y usuarios) y armado de horarios. Rol administrador sobre los catálogos y rol Coordinador con catálogos limitados y armado de horarios, validado con el cliente en cada iteración.",
-                ],
-            },
-            {
-                title: "Sitio web y portal de resultados para laboratorio clínico (DUOLAB)",
-                meta: "2026",
-                context: "Proyecto extracurricular para un laboratorio de análisis clínicos",
-                bullets: [
-                    "Levanté las necesidades del negocio con los responsables del laboratorio y definí el alcance de un portal de consulta de resultados para pacientes.",
-                    "Desarrollé y desplegué el sitio público con Astro sobre Cloudflare Pages.",
-                    "Acoté la entrega al sitio público y dejé el portal de resultados condicionado a resolver el marco legal del tratamiento de datos clínicos.",
-                ],
-            },
-            {
-                title: "Sistema de gestión de citas para consultorio dental",
-                meta: "2026",
-                context: "Taller de Prueba de Software, equipo de cinco personas",
-                bullets: [
-                    "Entrevisté a tres dentistas y a la responsable de una clínica con cuatro consultorios para entender el proceso de agendado y a sus actores.",
-                    "Definí el problema, el alcance del MVP y las historias de usuario a partir de tres puntos de dolor priorizados: ausentismo a citas, administración ineficiente y saturada, y falta de seguimiento postratamiento.",
-                    "Elaboro el documento de visión y alcance y la EDT, y reviso los casos de uso y los mockups que produce el equipo.",
+                    "Implementé el módulo de resultados y su backend con una API REST de 20 endpoints usando Hono y servicios de Cloudflare, integrando persistencia y almacenamiento para digitalizar el flujo de gestión de resultados.",
+                    "Diseñé un flujo de publicación y distribución de resultados que redujo la dependencia del envío manual por WhatsApp y de la disponibilidad de una sola persona.",
+                    "Implementé controles de seguridad para proteger información sensible, incluyendo autenticación interna, permisos por rol, tokens con expiración, cifrado en tránsito y prevención de filtraciones en URLs y registros.",
                 ],
             },
         ],
@@ -247,8 +195,7 @@ export const resume: Record<"es" | "en", ResumeContent> = {
     en: {
         lang: "en",
         name: "Juan Pablo Kuri Ricárdez",
-        role: "Software Engineering student, 4th year · Seeking internship (Orizaba / remote)",
-        location: "Orizaba, Veracruz, Mexico",
+        role: "Software Engineering student, 4th year · Seeking internship",
         phone: "+52 938 120 6950",
         email: "juankupa11@gmail.com",
         linkedin: "linkedin.com/in/juankuri",
@@ -267,7 +214,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
         headings: {
             summary: "Summary",
             experience: "Experience",
-            selectedProjects: "Selected projects",
             otherProjects: "Other projects",
             skills: "Skills",
             softSkills: "Soft skills",
@@ -275,70 +221,31 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             certifications: "Certifications and languages",
             contact: "Contact",
             emailLabel: "Email",
-            locationLabel: "Location",
             downloadPdf: "Download PDF",
         },
         summary:
-            "Software Engineering student (7th of 9 semesters) with a full-stack focus. I enjoy designing how systems work, starting with the needs of the people who use them. I tend to research, propose solutions, and understand the problem before implementing; I also strive to learn from my mistakes and improve my technical decisions through experience. Seeking internship opportunities in Ciudad del Carmen, Orizaba, Puebla, or remotely, starting in August 2027.",
+            "Software Engineering student at Universidad Veracruzana, with a 9.6/10 GPA and a focus on Full-Stack development. Experienced in taking technical ownership of real-world software products, from requirements analysis and solution design to implementation and deployment. Eager to learn and committed to taking on new challenges. Available for internship opportunities.",
         experience: [
             {
-                title: "Software Engineer — Academic Schedule Management System (SIGHA)",
-                company: "Universidad Veracruzana · Extracurricular",
-                meta: "Feb 2026 – Present",
+                title: "External Software Developer — SIGH (Schedule Management System)",
+                company: "GECOSOFT S.A. DE C.V.",
+                meta: "Nov 2025 – Dec 2026",
                 bullets: [
-                    "Led project development from requirements analysis and business rules through system design, implementation, and testing, initially working as the sole developer for six months.",
-                    "Implemented the system with React and Firebase, coordinated contributions from a six-person team, and maintained the technical documentation and architecture.",
-                    "Managed ongoing client collaboration and validation, translating stakeholder needs into technical requirements and iterative improvements.",
+                    "Took end-to-end responsibility for the system's development for one year, from requirements analysis through implementation and deployment.",
+                    "Contributed to architectural design and evolution, balancing stakeholder needs, technical requirements, and budget constraints.",
+                    "Coordinated the development team and oversaw technical execution, ensuring implementation consistency and project progress.",
+                    "Developed 19 use cases across five modules, addressing the processes within the system's scope.",
                 ],
             },
             {
                 title: "Web Developer — DuoLab",
                 company: "Independent Project",
-                meta: "Jun 2026 – Sep 2026",
+                meta: "Jun 2026 – Dec 2026",
                 bullets: [
                     "Built and deployed a public laboratory website with Astro and Cloudflare, achieving a Lighthouse performance score of 95.",
-                    "Designed the backend for a results-management portal with 20 REST endpoints using Hono and Cloudflare services; portal development is separate from the live public website.",
-                ],
-            },
-            {
-                title: "Technical Writer — VitalDM",
-                company: "Universidad Veracruzana",
-                meta: "Feb 2026 – Aug 2026",
-                bullets: [
-                    "Authored two user manuals for patients and physicians, documenting workflows for the system's mobile and web applications.",
-                ],
-            },
-        ],
-        selectedProjects: [
-            {
-                title: "Sistema de Gestión de Horarios Académicos",
-                meta: "Feb 2026 – present",
-                context: "Extracurricular project, sole person responsible. Client: Academic Coordination of the Faculty.",
-                bullets: [
-                    "Interviewed the academic coordinator to elicit pain points around manual schedule assignment and translated them into an SRS with use cases.",
-                    "Designed the relational data model and documented the architecture with the C4 model, using PlantUML and draw.io.",
-                    "Backend in Java with Spring Boot and PostgreSQL, database migrations with Flyway, and JWT authentication. Frontend in React and Vite.",
-                    "Running locally end to end: authentication, seven catalogs (academic terms, majors, curricula, courses, professors, groups, and users), and schedule generation. Admin role covers full catalog management; academic coordinator role has scoped catalog access and drives schedule generation. Validated with the client every iteration.",
-                ],
-            },
-            {
-                title: "DUOLAB, clinical laboratory website and patient results portal",
-                meta: "2026",
-                context: "Extracurricular, for a clinical analysis laboratory",
-                bullets: [
-                    "Ran discovery with the lab's operations leads and defined the scope of a patient-facing results portal.",
-                    "Built and deployed the public site with Astro on Cloudflare Pages.",
-                    "Narrowed the delivery to the public site and put the results portal on hold until the legal framework for handling clinical data was resolved.",
-                ],
-            },
-            {
-                title: "Dental clinic appointment management system",
-                meta: "2026",
-                context: "Taller de Prueba de Software (Software Testing Workshop), team of five",
-                bullets: [
-                    "Ran discovery interviews with three dentists and the manager of a four-office clinic to map the scheduling process and its actors.",
-                    "Framed the problem, scoped the MVP, and drafted user stories around three prioritized pain points: no-shows, overbooked and inefficient administration, and lack of post-treatment follow-up.",
-                    "Author the vision and scope document and the work breakdown structure; review the use cases and mockups produced by the team.",
+                    "Implemented the results module and its backend with a 20-endpoint REST API using Hono and Cloudflare services, integrating persistence and storage to digitize result-management workflows.",
+                    "Designed a result publication and delivery workflow that reduced reliance on manual WhatsApp delivery and the availability of a single staff member.",
+                    "Implemented security controls to protect sensitive information, including internal authentication, role-based access control, expiring tokens, encryption in transit, and safeguards against sensitive data exposure through URLs and logs.",
                 ],
             },
         ],

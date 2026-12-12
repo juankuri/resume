@@ -21,9 +21,21 @@ const { r, otherHref, otherLabel } = Astro.props;
 >
     <main>
         <div class="container">
-            <div class="lang-row">
-                <a class="lang-toggle" href={otherHref}>{otherLabel}</a>
-                <a class="pdf-download" href={r.pdfHref} target="_blank" rel="noopener noreferrer">{r.headings.downloadPdf}</a>
+            <div class="floating-actions" role="group" aria-label="Quick actions">
+                <a class="floating-action lang-toggle" href={otherHref} data-preserve-scroll aria-label={`Switch language to ${otherLabel}`} title={`Switch language to ${otherLabel}`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3 12h18M12 3c2.25 2.47 3.5 5.47 3.5 9s-1.25 6.53-3.5 9c-2.25-2.47-3.5-5.47-3.5-9S9.75 5.47 12 3Z" />
+                    </svg>
+                    <span>{otherLabel}</span>
+                </a>
+                <a class="floating-action pdf-download" href={r.pdfHref} download aria-label={r.headings.downloadPdf} target="_blank" rel="noopener noreferrer" title={r.headings.downloadPdf}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M6 3.75h8.25L19 8.5v11.75a.75.75 0 0 1-.75.75h-11.5a.75.75 0 0 1-.75-.75V4.5A.75.75 0 0 1 6.75 3.75Z" />
+                        <path d="M14 3.75V9h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5M8 20.25h8" />
+                    </svg>
+                    <span>PDF</span>
+                </a>
             </div>
 
             <section id="welcome">
@@ -65,24 +77,6 @@ const { r, otherHref, otherLabel } = Astro.props;
                     ))}
                 </section>
             )}
-
-            <section id="selected-projects">
-                <h2>{r.headings.selectedProjects}</h2>
-                {
-                    r.selectedProjects.map((project) => (
-                        <article class="project">
-                            <div class="project-heading">
-                                <h3>{project.title}</h3>
-                                <span class="project-meta">{project.meta}</span>
-                            </div>
-                            <p class="project-context">{project.context}</p>
-                            <ul>
-                                {project.bullets.map((bullet) => <li>{bullet}</li>)}
-                            </ul>
-                        </article>
-                    ))
-                }
-            </section>
 
             <section id="other-projects">
                 <h2>{r.headings.otherProjects}</h2>
@@ -139,10 +133,6 @@ const { r, otherHref, otherLabel } = Astro.props;
                             <CopyButton text={r.email} />
                         </div>
                     </div>
-                    <div>
-                        <h3>{r.headings.locationLabel}</h3>
-                        <p>{r.location}</p>
-                    </div>
                 </div>
             </section>
         </div>
@@ -150,28 +140,55 @@ const { r, otherHref, otherLabel } = Astro.props;
 </BaseLayout>
 
 <style>
-    .lang-row {
+    .floating-actions {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 20;
         display: flex;
-        justify-content: flex-end;
-        gap: 16px;
-        padding-top: 16px;
+        flex-direction: column;
+        gap: 8px;
     }
 
-    .lang-toggle,
-    .pdf-download {
+    .floating-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 96px;
+        height: 46px;
+        gap: 7px;
         font-size: 0.9rem;
         font-weight: 600;
-        color: var(--ink-soft);
+        color: var(--surface);
         text-decoration: none;
-        border: 1px solid var(--line);
+        background: var(--header-bg);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 999px;
-        padding: 6px 16px;
+        padding: 0 12px;
+        box-shadow: 0 8px 24px rgba(20, 20, 20, 0.18);
+        transition: transform var(--ease), background-color var(--ease), box-shadow var(--ease);
     }
 
-    .lang-toggle:hover,
-    .pdf-download:hover {
-        color: var(--accent);
-        border-color: var(--accent);
+    .floating-action svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+    }
+
+    .floating-action:hover {
+        color: #fff;
+        background: var(--accent);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(79, 70, 229, 0.28);
+    }
+
+    .floating-action:focus-visible {
+        outline: 3px solid #a5b4fc;
+        outline-offset: 3px;
     }
 
     .project-heading {
@@ -220,4 +237,47 @@ const { r, otherHref, otherLabel } = Astro.props;
     .email-link:hover {
         color: var(--accent);
     }
+
+    @media (max-width: 700px) {
+        .floating-actions {
+            right: 16px;
+            bottom: 16px;
+        }
+
+        .floating-action {
+            width: 74px;
+            height: 48px;
+            padding: 0;
+        }
+
+        .floating-action span {
+            display: inline;
+        }
+    }
 </style>
+
+<script>
+    const scrollKey = "resume-scroll-position";
+    const savedScroll = sessionStorage.getItem(scrollKey);
+
+    if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+    }
+
+    if (savedScroll !== null) {
+        sessionStorage.removeItem(scrollKey);
+        const scrollY = Number(savedScroll);
+
+        if (Number.isFinite(scrollY)) {
+            const restoreScroll = () => window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+
+            restoreScroll();
+            window.addEventListener("load", restoreScroll, { once: true });
+            document.fonts?.ready.then(restoreScroll);
+        }
+    }
+
+    document.querySelector<HTMLAnchorElement>("[data-preserve-scroll]")?.addEventListener("click", () => {
+        sessionStorage.setItem(scrollKey, String(window.scrollY));
+    });
+</script>
