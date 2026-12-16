@@ -29,13 +29,19 @@ const { r, otherHref, otherLabel } = Astro.props;
                     </svg>
                     <span>{otherLabel}</span>
                 </a>
-                <a class="floating-action pdf-download" href={r.pdfHref} download aria-label={r.headings.downloadPdf} target="_blank" rel="noopener noreferrer" title={r.headings.downloadPdf}>
+                <button class="floating-action pdf-download" type="button" data-pdf-download={r.pdfHref} aria-label={r.headings.downloadPdf} title={r.headings.downloadPdf}>
                     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <path d="M6 3.75h8.25L19 8.5v11.75a.75.75 0 0 1-.75.75h-11.5a.75.75 0 0 1-.75-.75V4.5A.75.75 0 0 1 6.75 3.75Z" />
                         <path d="M14 3.75V9h5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5M8 20.25h8" />
                     </svg>
                     <span>PDF</span>
-                </a>
+                </button>
+                <button class="floating-action pdf-share" type="button" data-pdf-share={r.pdfHref} data-copied-label={r.headings.copiedPdf} aria-label={r.headings.sharePdf} title={r.headings.sharePdf}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 9.5v9.75a.75.75 0 0 0 .75.75h12.5a.75.75 0 0 0 .75-.75V9.5M12 14V3.75M8.5 7.25 12 3.75l3.5 3.5" />
+                    </svg>
+                    <span>{r.headings.sharePdf}</span>
+                </button>
             </div>
 
             <section id="welcome">
@@ -148,17 +154,19 @@ const { r, otherHref, otherLabel } = Astro.props;
         display: flex;
         flex-direction: column;
         gap: 8px;
+        align-items: stretch;
     }
 
     .floating-action {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 96px;
+        width: 120px;
         height: 46px;
         gap: 7px;
         font-size: 0.9rem;
         font-weight: 600;
+        line-height: 1;
         color: var(--surface);
         text-decoration: none;
         background: var(--header-bg);
@@ -167,6 +175,11 @@ const { r, otherHref, otherLabel } = Astro.props;
         padding: 0 12px;
         box-shadow: 0 8px 24px rgba(20, 20, 20, 0.18);
         transition: transform var(--ease), background-color var(--ease), box-shadow var(--ease);
+        cursor: pointer;
+        font-family: inherit;
+        appearance: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
     }
 
     .floating-action svg {
@@ -189,6 +202,10 @@ const { r, otherHref, otherLabel } = Astro.props;
     .floating-action:focus-visible {
         outline: 3px solid #a5b4fc;
         outline-offset: 3px;
+    }
+
+    .pdf-share {
+        width: 120px;
     }
 
     .project-heading {
@@ -245,14 +262,16 @@ const { r, otherHref, otherLabel } = Astro.props;
         }
 
         .floating-action {
-            width: 74px;
+            width: 48px;
             height: 48px;
             padding: 0;
         }
 
-        .floating-action span {
-            display: inline;
-        }
+        .floating-action span { display: none; }
+        .lang-toggle svg { display: none; }
+        .lang-toggle span { display: inline; }
+        .lang-toggle span::before,
+        .lang-toggle span::after { content: none !important; }
     }
 </style>
 
@@ -279,5 +298,47 @@ const { r, otherHref, otherLabel } = Astro.props;
 
     document.querySelector<HTMLAnchorElement>("[data-preserve-scroll]")?.addEventListener("click", () => {
         sessionStorage.setItem(scrollKey, String(window.scrollY));
+    });
+
+    const downloadButton = document.querySelector<HTMLButtonElement>("[data-pdf-download]");
+    downloadButton?.addEventListener("click", async () => {
+        const href = downloadButton.dataset.pdfDownload;
+        if (!href) return;
+        downloadButton.disabled = true;
+        try {
+            const response = await fetch(href);
+            if (!response.ok) return;
+            const blobUrl = URL.createObjectURL(await response.blob());
+            const link = document.createElement("a");
+            link.href = blobUrl;
+            link.download = href.split("/").pop() || "resume.pdf";
+            link.hidden = true;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        } finally {
+            downloadButton.disabled = false;
+        }
+    });
+
+    const shareButton = document.querySelector<HTMLButtonElement>("[data-pdf-share]");
+    shareButton?.addEventListener("click", async () => {
+        const href = shareButton.dataset.pdfShare;
+        if (!href) return;
+        const url = new URL(href, window.location.href).href;
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: document.title, text: document.title, url });
+            } catch {
+                // Closing the native share sheet is an expected user action.
+            }
+            return;
+        }
+        if (!navigator.clipboard) return;
+        await navigator.clipboard.writeText(url);
+        const originalLabel = shareButton.getAttribute("aria-label") || "";
+        shareButton.setAttribute("aria-label", shareButton.dataset.copiedLabel || originalLabel);
+        window.setTimeout(() => shareButton?.setAttribute("aria-label", originalLabel), 2000);
     });
 </script>
