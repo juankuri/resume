@@ -50,6 +50,8 @@ export interface ResumeContent {
         contact: string;
         emailLabel: string;
         downloadPdf: string;
+        sharePdf: string;
+        copiedPdf: string;
     };
     summary: string;
     experience: Experience[];
@@ -79,7 +81,7 @@ export const resume: Record<"es" | "en", ResumeContent> = {
     es: {
         lang: "es",
         name: "Juan Pablo Kuri Ricárdez",
-        role: "Ingeniería de Software, 7.º semestre · En busca de prácticas profesionales",
+        role: "Ingeniería de Software, 8.º semestre · En busca de prácticas profesionales",
         phone: "938 120 6950",
         email: "juankupa11@gmail.com",
         linkedin: "linkedin.com/in/juankuri",
@@ -106,9 +108,11 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             contact: "Contacto",
             emailLabel: "Email",
             downloadPdf: "Descargar PDF",
+            sharePdf: "Compartir",
+            copiedPdf: "Enlace del PDF copiado",
         },
         summary:
-            "Estudiante de Ingeniería de Software en la Universidad Veracruzana, con promedio de 9.6/10 y enfoque en desarrollo Full-Stack. Experiencia asumiendo responsabilidad técnica en productos de software reales, desde el análisis de necesidades y diseño de soluciones hasta su implementación y puesta en operación. Soy una persona dispuesta a aprender y comprometida con asumir nuevos retos. Disponible para realizar prácticas profesionales.",
+            "Estudiante de Ingeniería de Software en la Universidad Veracruzana, con promedio de 9.2/10 y enfoque en desarrollo Full-Stack. Experiencia asumiendo responsabilidad técnica en productos de software reales, desde el análisis de necesidades y diseño de soluciones hasta su implementación y puesta en operación. Soy una persona dispuesta a aprender y comprometida con asumir nuevos retos. Disponible para realizar prácticas profesionales.",
         experience: [
             {
                 title: "Desarrollador de Software Externo — SIGH (Sistema Integral de Gestión de Horarios)",
@@ -126,9 +130,9 @@ export const resume: Record<"es" | "en", ResumeContent> = {
                 company: "Proyecto Independiente",
                 meta: "Jun 2026 – Dic 2026",
                 bullets: [
-                    "Construí y desplegué el sitio web público de un laboratorio con Astro y Cloudflare, logrando una puntuación Lighthouse de 95.",
-                    "Implementé el módulo de resultados y su backend con una API REST de 20 endpoints usando Hono y servicios de Cloudflare, integrando persistencia y almacenamiento para digitalizar el flujo de gestión de resultados.",
-                    "Diseñé un flujo de publicación y distribución de resultados que redujo la dependencia del envío manual por WhatsApp y de la disponibilidad de una sola persona.",
+                    "Construí y desplegué el sitio web público del laboratorio clínico utilizando Astro y Cloudflare Pages, alcanzando una puntuación de 95 en rendimiento en Lighthouse.",
+                    "Desarrollo el módulo de gestión de resultados y su backend mediante una API REST de 20 endpoints con Hono y servicios de Cloudflare, habilitando el almacenamiento y consulta de estudios.",
+                    "Diseño la arquitectura de distribución automatizada de resultados clínicos para sustituir el envío manual por WhatsApp y agilizar el flujo operativo del laboratorio.",
                     "Implementé controles de seguridad para proteger información sensible, incluyendo autenticación interna, permisos por rol, tokens con expiración, cifrado en tránsito y prevención de filtraciones en URLs y registros.",
                 ],
             },
@@ -148,21 +152,21 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             },
             {
                 title: "Manuales de usuario de un sistema de monitoreo de diabetes (2026).",
-                body: "Redacté dos manuales diferenciados por audiencia, uno para pacientes en aplicación móvil y otro para médicos en plataforma web, revisados con los interesados del proyecto.",
+                body: "Redacté dos manuales para VitalDM, diferenciados por audiencia: uno para pacientes en aplicación móvil y otro para médicos en plataforma web, validando flujos y terminología con los interesados del proyecto.",
             },
         ],
         skills: [
             { title: "Análisis y requisitos", description: "Entrevistas con stakeholders, SRS, casos de uso, historias de usuario, definición de alcance." },
-            { title: "Backend", description: "Java (Spring Boot), TypeScript (NestJS), APIs REST, JWT." },
-            { title: "Bases de datos", description: "PostgreSQL, SQL, modelado entidad-relación y relacional, migraciones con Flyway." },
             { title: "Arquitectura y modelado", description: "Modelo C4, PlantUML, draw.io." },
-            { title: "Herramientas y entorno", description: "Git y GitHub, Linux, Cloudflare Pages." },
-            { title: "Nivel básico", description: "Python con scikit-learn, Astro, React y Vite." },
+            { title: "Herramientas y cloud", description: "Git y GitHub, Linux, Cloudflare Pages/Workers y Docker." },
+            { title: "Frontend", description: "Astro, React y Vite." },
+            { title: "Backend", description: "Java (Spring Boot), TypeScript (NestJS, Hono), JavaScript, Python, Go, APIs REST y JWT." },
+            { title: "Bases de datos", description: "PostgreSQL, SQL, modelado entidad-relación y relacional, migraciones con Flyway." },
         ],
         softSkills: [
             {
-                title: "Comunicación clara",
-                description: "Mantengo informados a clientes e interesados con actualizaciones constantes, desde las entrevistas de requisitos hasta las revisiones de cada iteración.",
+                title: "Compromiso y disciplina",
+                description: "Mantengo constancia y responsabilidad durante todo el ciclo de trabajo, cumpliendo acuerdos, dando seguimiento a las tareas y sosteniendo la calidad incluso ante plazos exigentes.",
             },
             {
                 title: "Resolución de conflictos",
@@ -177,11 +181,11 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             title: "Ingeniería de Software, Universidad Veracruzana",
             institution: "Facultad de Negocios y Tecnologías, Campus Ixtaczoquitlán, Veracruz.",
             dates: "Ago 2023 – Dic 2027",
-            details: "7.º semestre, promedio 9.2. Servicio social en curso; prácticas profesionales a partir de agosto de 2027.",
+            details: "8.º semestre, promedio 9.2/10. Disponible para realizar prácticas profesionales. Liderazgo y actividades: representante de grupo, maestro de ceremonias, staff en eventos institucionales y vocero en campañas de difusión de la licenciatura.",
         },
         certifications: {
             technicalLabel: "Técnicas",
-            technical: "Código Facilito · Curso Profesional de Docker, Introducción a DevOps, Ciclo de vida del desarrollo de software. Kaggle (2025) · Introduction to Python, Introduction to Machine Learning. Cisco Networking Academy (2025) · Endpoint Security, Digital Safety and Security Awareness.",
+            technical: "Código Facilito · Curso Profesional de Go, Curso Profesional de Docker, Introducción a DevOps y Ciclo de Vida del Desarrollo de Software (2026). Kaggle (2025) · Introduction to Python, Introduction to Machine Learning. Cisco Networking Academy (2025) · Endpoint Security.",
             crossFunctionalLabel: "Habilidades transversales",
             crossFunctional: "IE University · Customer Centricity and Customer Experience. Santander Open Academy · Strategic Thinking & Strategic Mindset.",
             languagesLabel: "Idiomas",
@@ -190,7 +194,7 @@ export const resume: Record<"es" | "en", ResumeContent> = {
         pdfHref: "/CV_JuanPabloKuri_ES.pdf",
         metaTitle: "Juan Pablo Kuri Ricárdez — CV",
         metaDescription:
-            "Estudiante de Ingeniería de Software, 7.º semestre. Desarrollo solo, de los requisitos al código, el sistema de horarios de la Coordinación Académica de mi facultad: autenticación, siete catálogos y armado de horarios para dos roles, con Java, Spring Boot y PostgreSQL.",
+            "Estudiante de Ingeniería de Software, 8.º semestre. Desarrollo solo, de los requisitos al código, el sistema de horarios de la Coordinación Académica de mi facultad: autenticación, siete catálogos y armado de horarios para dos roles, con Java, Spring Boot y PostgreSQL.",
     },
     en: {
         lang: "en",
@@ -222,9 +226,11 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             contact: "Contact",
             emailLabel: "Email",
             downloadPdf: "Download PDF",
+            sharePdf: "Share",
+            copiedPdf: "PDF link copied",
         },
         summary:
-            "Software Engineering student at Universidad Veracruzana, with a 9.6/10 GPA and a focus on Full-Stack development. Experienced in taking technical ownership of real-world software products, from requirements analysis and solution design to implementation and deployment. Eager to learn and committed to taking on new challenges. Available for internship opportunities.",
+            "Software Engineering student at Universidad Veracruzana, with a 9.2/10 GPA and a focus on Full-Stack development. Experienced in taking technical ownership of real-world software products, from requirements analysis and solution design to implementation and deployment. Eager to learn and committed to taking on new challenges. Available for internship opportunities.",
         experience: [
             {
                 title: "External Software Developer — SIGH (Schedule Management System)",
@@ -242,9 +248,9 @@ export const resume: Record<"es" | "en", ResumeContent> = {
                 company: "Independent Project",
                 meta: "Jun 2026 – Dec 2026",
                 bullets: [
-                    "Built and deployed a public laboratory website with Astro and Cloudflare, achieving a Lighthouse performance score of 95.",
-                    "Implemented the results module and its backend with a 20-endpoint REST API using Hono and Cloudflare services, integrating persistence and storage to digitize result-management workflows.",
-                    "Designed a result publication and delivery workflow that reduced reliance on manual WhatsApp delivery and the availability of a single staff member.",
+                    "Built and deployed the clinical laboratory's public website using Astro and Cloudflare Pages, achieving a Lighthouse performance score of 95.",
+                    "Develop the results management module and its backend via a 20-endpoint REST API with Hono and Cloudflare services, enabling storage and retrieval of lab records.",
+                    "Architect an automated clinical results distribution workflow to replace manual WhatsApp messaging and streamline laboratory operations.",
                     "Implemented security controls to protect sensitive information, including internal authentication, role-based access control, expiring tokens, encryption in transit, and safeguards against sensitive data exposure through URLs and logs.",
                 ],
             },
@@ -264,21 +270,21 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             },
             {
                 title: "User manuals for a diabetes monitoring system (2026).",
-                body: "Wrote two audience-specific manuals, one for patients on the mobile app and one for physicians on the web platform, reviewed with project stakeholders.",
+                body: "Wrote two audience-specific manuals for VitalDM, one for patients on the mobile app and one for physicians on the web platform, validating workflows and terminology with project stakeholders.",
             },
         ],
         skills: [
             { title: "Analysis and requirements", description: "Stakeholder interviews, requirements elicitation, SRS, use cases, user stories, scope definition." },
-            { title: "Backend", description: "Java (Spring Boot), TypeScript (NestJS), REST APIs, JWT." },
-            { title: "Databases", description: "PostgreSQL, SQL, ER and relational modeling, migrations with Flyway." },
             { title: "Architecture and modeling", description: "C4 model, PlantUML, draw.io." },
-            { title: "Tooling", description: "Git and GitHub, Linux, Cloudflare Pages." },
-            { title: "Working knowledge", description: "Python with scikit-learn, Astro, React and Vite." },
+            { title: "Tools and cloud", description: "Git and GitHub, Linux, Cloudflare Pages/Workers, and Docker." },
+            { title: "Frontend", description: "Astro, React, and Vite." },
+            { title: "Backend", description: "Java (Spring Boot), TypeScript (NestJS, Hono), JavaScript, Python, Go, REST API design and JWT." },
+            { title: "Databases", description: "PostgreSQL, SQL, ER and relational modeling, migrations with Flyway." },
         ],
         softSkills: [
             {
-                title: "Clear communication",
-                description: "I keep clients and stakeholders in the loop with regular updates, from requirements interviews to iteration reviews.",
+                title: "Commitment and discipline",
+                description: "I remain consistent and accountable throughout the work cycle, honoring agreements, following up on tasks, and maintaining quality under demanding deadlines.",
             },
             {
                 title: "Conflict Resolution",
@@ -293,11 +299,11 @@ export const resume: Record<"es" | "en", ResumeContent> = {
             title: "B.Eng. in Software Engineering, Universidad Veracruzana",
             institution: "Facultad de Negocios y Tecnologías, Ixtaczoquitlán campus, Veracruz, Mexico.",
             dates: "Aug 2023 – Dec 2027",
-            details: "7th of 9 semesters, GPA 9.2/10. Mandatory community service (servicio social) in progress; degree-required internship starts August 2027.",
+            details: "8th semester, GPA 9.2/10. Available for internship opportunities. Leadership and activities: cohort representative, master of ceremonies and event staff at institutional university events, and student spokesperson in degree promotion campaigns.",
         },
         certifications: {
             technicalLabel: "Technical",
-            technical: "Código Facilito · Professional Docker Course, Intro to DevOps, Software Development Lifecycle. Kaggle (2025) · Introduction to Python, Introduction to Machine Learning. Cisco Networking Academy (2025) · Endpoint Security, Digital Safety and Security Awareness.",
+            technical: "Código Facilito · Professional Go Course, Professional Docker Course, Introduction to DevOps, and Software Development Life Cycle (2026). Kaggle (2025) · Introduction to Python, Introduction to Machine Learning. Cisco Networking Academy (2025) · Endpoint Security.",
             crossFunctionalLabel: "Cross-functional",
             crossFunctional: "IE University · Customer Centricity and Customer Experience. Santander Open Academy · Strategic Thinking & Strategic Mindset.",
             languagesLabel: "Languages",
@@ -306,6 +312,6 @@ export const resume: Record<"es" | "en", ResumeContent> = {
         pdfHref: "/CV_JuanPabloKuri_EN.pdf",
         metaTitle: "Juan Pablo Kuri Ricárdez — Resume",
         metaDescription:
-            "Software Engineering student, 7th of 9 semesters. Building end to end, on my own, the class scheduling system for my faculty's academic coordination office: authentication, seven catalogs, and schedule generation for two roles, in Java, Spring Boot, and PostgreSQL.",
+            "Software Engineering student, 8th semester. Building end to end, on my own, the class scheduling system for my faculty's academic coordination office: authentication, seven catalogs, and schedule generation for two roles, in Java, Spring Boot, and PostgreSQL.",
     },
 };
